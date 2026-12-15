@@ -20,4 +20,5 @@ public class AuthorizationMessageKeys extends MessageKeys {
 
   public static final String ERROR_USER_NOT_FOUND = join(ERROR, "user", "notFound");
   public static final String ERROR_RIGHT_NOT_FOUND = join(ERROR, "right", "notFound");
+  public static final String ERROR_USER_TOKEN_REQUIRED = join(ERROR, "userTokenRequired");
 }

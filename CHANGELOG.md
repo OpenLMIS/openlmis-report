@@ -1,6 +1,9 @@
 1.6.2-SNAPSHOT (WIP)
 ==================
 
+Bug fixes:
+* [OLMIS-8490](https://openlmis.atlassian.net/browse/OLMIS-8490): Endpoints that need a user return 403 for service tokens and API keys instead of 500.
+
 1.6.1 / 2026-10-16
 ==================
 

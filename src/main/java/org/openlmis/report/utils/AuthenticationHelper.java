@@ -17,11 +17,13 @@ package org.openlmis.report.utils;
 
 import static org.openlmis.report.i18n.AuthorizationMessageKeys.ERROR_RIGHT_NOT_FOUND;
 import static org.openlmis.report.i18n.AuthorizationMessageKeys.ERROR_USER_NOT_FOUND;
+import static org.openlmis.report.i18n.AuthorizationMessageKeys.ERROR_USER_TOKEN_REQUIRED;
 
 import java.util.UUID;
 import org.openlmis.report.dto.external.referencedata.RightDto;
 import org.openlmis.report.dto.external.referencedata.UserDto;
 import org.openlmis.report.exception.AuthenticationMessageException;
+import org.openlmis.report.exception.PermissionMessageException;
 import org.openlmis.report.service.referencedata.RightReferenceDataService;
 import org.openlmis.report.service.referencedata.UserReferenceDataService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,9 +45,15 @@ public class AuthenticationHelper {
    *
    * @return UserDto entity of current user.
    * @throws AuthenticationMessageException if user cannot be found.
+   * @throws PermissionMessageException if the token has no user (service token or API key).
    */
   public UserDto getCurrentUser() {
-    UUID userId = (UUID) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+    Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+    if (!(principal instanceof UUID)) {
+      throw new PermissionMessageException(new Message(ERROR_USER_TOKEN_REQUIRED));
+    }
+
+    UUID userId = (UUID) principal;
     UserDto user = userReferenceDataService.findOne(userId);
 
     if (user == null) {
