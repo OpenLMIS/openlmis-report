@@ -1,6 +1,9 @@
 1.6.2-SNAPSHOT (WIP)
 ==================
 
+New functionality:
+* [OLMIS-8447](https://openlmis.atlassian.net/browse/OLMIS-8447): Added the "Requisition code" label (report.header.requisitionCode) for the requisition code in the requisition print header. Without it the printed requisition shows the code with an empty label.
+
 1.6.1 / 2026-10-16
 ==================
 
